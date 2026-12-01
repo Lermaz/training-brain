@@ -22,11 +22,18 @@ Every project is an independent folder at the root of the repository, with its o
 ```
 training-brain/
 ├── README.md
+├── codesignal-problems/
+│   └── ...
+├── kubernetes-sample/
+│   └── ...
+├── leetcode-problems/
+│   └── ...
+├── neetcode-problems/
+│   └── ...
 ├── playwright-testing-sample/
 │   └── ...
-├── <next-project>/
+├── testdome-problems/
 │   └── ...
-└── ...
 ```
 
 > Projects don't share dependencies or tooling. Each folder should run on its own after following its own README.
@@ -37,7 +44,12 @@ training-brain/
 
 | Project | Technology | Topic | Status |
 | --- | --- | --- | --- |
-| [`playwright-testing-sample`](./playwright-testing-sample) | Playwright | End-to-end testing sample | 🟢 Done |
+| [`codesignal-problems`](./codesignal-problems) | TypeScript, Python, Bun | Coding challenges and algorithm practice | 🟡 In progress |
+| [`kubernetes-sample`](./kubernetes-sample) | Kubernetes, AWS EKS, Terraform | End-to-end Kubernetes learning roadmap | 🟡 In progress |
+| [`leetcode-problems`](./leetcode-problems) | TypeScript, Bun | Data structures and algorithm solutions | 🟡 In progress |
+| [`neetcode-problems`](./neetcode-problems) | TypeScript, Bun | NeetCode problem-solving patterns | 🟡 In progress |
+| [`playwright-testing-sample`](./playwright-testing-sample) | Playwright, JavaScript | E-commerce demo app and end-to-end testing | 🟢 Done |
+| [`testdome-problems`](./testdome-problems) | TypeScript, Bun | Programming assessments and language exercises | 🟡 In progress |
 
 **Status legend:** 🟢 Done · 🟡 In progress · 🔵 Idea / not started · ⚪ Archived
 
