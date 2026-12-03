@@ -15,4 +15,13 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
+  server: {
+    proxy: {
+      '/api': {
+        target: 'https://localhost:7142', // el puerto de tu API (ver launchSettings.json)
+        changeOrigin: true,
+        secure: false,
+      },
+    },
+  },
 })
