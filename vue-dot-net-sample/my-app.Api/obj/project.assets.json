@@ -5,7 +5,7 @@
       "Humanizer.Core/3.0.10": {
         "type": "package",
         "compile": {
-          "lib/net10.0/Humanizer.dll": {
+          "lib/net10.0/_._": {
             "related": ".xml"
           }
         },
@@ -62,7 +62,7 @@
           "Microsoft.NET.StringTools": "18.9.6"
         },
         "compile": {
-          "ref/net10.0/Microsoft.Build.Framework.dll": {
+          "ref/net10.0/_._": {
             "related": ".xml"
           }
         },
@@ -88,7 +88,7 @@
           "Microsoft.CodeAnalysis.Analyzers": "5.9.0-1.26328.17"
         },
         "compile": {
-          "lib/net10.0/Microsoft.CodeAnalysis.dll": {
+          "lib/net10.0/_._": {
             "related": ".pdb;.xml"
           }
         },
@@ -146,7 +146,7 @@
           "Microsoft.CodeAnalysis.Common": "[5.9.0]"
         },
         "compile": {
-          "lib/net10.0/Microsoft.CodeAnalysis.CSharp.dll": {
+          "lib/net10.0/_._": {
             "related": ".pdb;.xml"
           }
         },
@@ -208,7 +208,7 @@
           "System.Composition": "10.0.1"
         },
         "compile": {
-          "lib/net10.0/Microsoft.CodeAnalysis.CSharp.Workspaces.dll": {
+          "lib/net10.0/_._": {
             "related": ".pdb;.xml"
           }
         },
@@ -268,7 +268,7 @@
           "System.Composition": "10.0.1"
         },
         "compile": {
-          "lib/net10.0/Microsoft.CodeAnalysis.Workspaces.dll": {
+          "lib/net10.0/_._": {
             "related": ".pdb;.xml"
           }
         },
@@ -330,11 +330,7 @@
           "System.Composition": "10.0.1"
         },
         "compile": {
-          "lib/net10.0/Microsoft.CodeAnalysis.ExternalAccess.RazorCompiler.dll": {},
-          "lib/net10.0/Microsoft.CodeAnalysis.Workspaces.MSBuild.Contracts.dll": {},
-          "lib/net10.0/Microsoft.CodeAnalysis.Workspaces.MSBuild.dll": {
-            "related": ".pdb;.xml"
-          }
+          "lib/net10.0/_._": {}
         },
         "runtime": {
           "lib/net10.0/Microsoft.CodeAnalysis.ExternalAccess.RazorCompiler.dll": {},
@@ -561,7 +557,7 @@
           "Mono.TextTemplating": "3.0.0"
         },
         "compile": {
-          "lib/net11.0/Microsoft.EntityFrameworkCore.Design.dll": {
+          "lib/net11.0/_._": {
             "related": ".xml"
           }
         },
@@ -610,7 +606,7 @@
       "Microsoft.Extensions.DependencyModel/11.0.0": {
         "type": "package",
         "compile": {
-          "lib/net11.0/Microsoft.Extensions.DependencyModel.dll": {
+          "lib/net11.0/_._": {
             "related": ".xml"
           }
         },
@@ -720,7 +716,7 @@
       "Microsoft.NET.StringTools/18.9.6": {
         "type": "package",
         "compile": {
-          "ref/net10.0/Microsoft.NET.StringTools.dll": {
+          "ref/net10.0/_._": {
             "related": ".xml"
           }
         },
@@ -762,7 +758,7 @@
       "Microsoft.VisualStudio.SolutionPersistence/1.0.52": {
         "type": "package",
         "compile": {
-          "lib/net8.0/Microsoft.VisualStudio.SolutionPersistence.dll": {
+          "lib/net8.0/_._": {
             "related": ".xml"
           }
         },
@@ -778,7 +774,7 @@
           "System.CodeDom": "6.0.0"
         },
         "compile": {
-          "lib/net6.0/Mono.TextTemplating.dll": {}
+          "lib/net6.0/_._": {}
         },
         "runtime": {
           "lib/net6.0/Mono.TextTemplating.dll": {}
@@ -790,7 +786,7 @@
       "System.CodeDom/6.0.0": {
         "type": "package",
         "compile": {
-          "lib/net6.0/System.CodeDom.dll": {
+          "lib/net6.0/_._": {
             "related": ".xml"
           }
         },
@@ -825,7 +821,7 @@
       "System.Composition.AttributedModel/10.0.1": {
         "type": "package",
         "compile": {
-          "lib/net10.0/System.Composition.AttributedModel.dll": {
+          "lib/net10.0/_._": {
             "related": ".xml"
           }
         },
@@ -844,7 +840,7 @@
           "System.Composition.AttributedModel": "10.0.1"
         },
         "compile": {
-          "lib/net10.0/System.Composition.Convention.dll": {
+          "lib/net10.0/_._": {
             "related": ".xml"
           }
         },
@@ -863,7 +859,7 @@
           "System.Composition.Runtime": "10.0.1"
         },
         "compile": {
-          "lib/net10.0/System.Composition.Hosting.dll": {
+          "lib/net10.0/_._": {
             "related": ".xml"
           }
         },
@@ -879,7 +875,7 @@
       "System.Composition.Runtime/10.0.1": {
         "type": "package",
         "compile": {
-          "lib/net10.0/System.Composition.Runtime.dll": {
+          "lib/net10.0/_._": {
             "related": ".xml"
           }
         },
@@ -900,7 +896,7 @@
           "System.Composition.Runtime": "10.0.1"
         },
         "compile": {
-          "lib/net10.0/System.Composition.TypedParts.dll": {
+          "lib/net10.0/_._": {
             "related": ".xml"
           }
         },
@@ -2208,11 +2204,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/Users/pedroh/Isaac/training-brain/vue-dot-net-sample/my-app.Api/my-app.Api.csproj",
+      "projectUniqueName": "/Users/pedroh/Isaac/training-brain/vue-dot-net-sample/My-app.Api/my-app.Api.csproj",
       "projectName": "my-app.Api",
-      "projectPath": "/Users/pedroh/Isaac/training-brain/vue-dot-net-sample/my-app.Api/my-app.Api.csproj",
+      "projectPath": "/Users/pedroh/Isaac/training-brain/vue-dot-net-sample/My-app.Api/my-app.Api.csproj",
       "packagesPath": "/Users/pedroh/.nuget/packages/",
-      "outputPath": "/Users/pedroh/Isaac/training-brain/vue-dot-net-sample/my-app.Api/obj/",
+      "outputPath": "/Users/pedroh/Isaac/training-brain/vue-dot-net-sample/My-app.Api/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "/Users/pedroh/.nuget/NuGet/NuGet.Config"

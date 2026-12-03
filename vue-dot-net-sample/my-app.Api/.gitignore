@@ -1,0 +1,72 @@
+# ===== .NET =====
+# Salida de compilación
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+publish/
+artifacts/
+
+# Configuración de usuario del IDE
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Tests y cobertura
+TestResults/
+[Tt]est[Rr]esult*/
+coverage/
+*.coverage
+*.coveragexml
+
+# Logs
+*.log
+logs/
+
+# NuGet
+*.nupkg
+*.snupkg
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+
+# EF Core: los scripts SQL generados (las migraciones SÍ se commitean)
+*.sql.generated
+efbundle*
+
+# Secretos y config local (usa dotnet user-secrets en desarrollo)
+appsettings.*.local.json
+appsettings.Local.json
+secrets.json
+*.pfx
+*.pem
+.env
+.env.*
+!.env.example
+
+# Bases de datos locales
+*.mdf
+*.ldf
+*.db
+*.sqlite
+
+# Rider / ReSharper
+.idea/
+_ReSharper*/
+*.DotSettings.user
+
+# ===== VS Code =====
+.vscode/*
+!.vscode/launch.json
+!.vscode/tasks.json
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# ===== Vue + Bun (frontend) =====
+node_modules/
+dist/
+dist-ssr/
+.vite/
+*.local
+.DS_Store
+*.tsbuildinfo

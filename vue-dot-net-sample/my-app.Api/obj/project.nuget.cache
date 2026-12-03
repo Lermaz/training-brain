@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "t3XyaQASjPI=",
+  "dgSpecHash": "3Hrnwuyybcc=",
   "success": true,
-  "projectFilePath": "/Users/pedroh/Isaac/training-brain/vue-dot-net-sample/my-app.Api/my-app.Api.csproj",
+  "projectFilePath": "/Users/pedroh/Isaac/training-brain/vue-dot-net-sample/My-app.Api/my-app.Api.csproj",
   "expectedPackageFiles": [
     "/Users/pedroh/.nuget/packages/humanizer.core/3.0.10/humanizer.core.3.0.10.nupkg.sha512",
     "/Users/pedroh/.nuget/packages/microsoft.aspnetcore.openapi/11.0.0/microsoft.aspnetcore.openapi.11.0.0.nupkg.sha512",

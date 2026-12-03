@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "/Users/pedroh/Isaac/training-brain/vue-dot-net-sample/my-app.Api/my-app.Api.csproj": {}
+    "/Users/pedroh/Isaac/training-brain/vue-dot-net-sample/My-app.Api/my-app.Api.csproj": {}
   },
   "projects": {
-    "/Users/pedroh/Isaac/training-brain/vue-dot-net-sample/my-app.Api/my-app.Api.csproj": {
+    "/Users/pedroh/Isaac/training-brain/vue-dot-net-sample/My-app.Api/my-app.Api.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/Users/pedroh/Isaac/training-brain/vue-dot-net-sample/my-app.Api/my-app.Api.csproj",
+        "projectUniqueName": "/Users/pedroh/Isaac/training-brain/vue-dot-net-sample/My-app.Api/my-app.Api.csproj",
         "projectName": "my-app.Api",
-        "projectPath": "/Users/pedroh/Isaac/training-brain/vue-dot-net-sample/my-app.Api/my-app.Api.csproj",
+        "projectPath": "/Users/pedroh/Isaac/training-brain/vue-dot-net-sample/My-app.Api/my-app.Api.csproj",
         "packagesPath": "/Users/pedroh/.nuget/packages/",
-        "outputPath": "/Users/pedroh/Isaac/training-brain/vue-dot-net-sample/my-app.Api/obj/",
+        "outputPath": "/Users/pedroh/Isaac/training-brain/vue-dot-net-sample/My-app.Api/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "/Users/pedroh/.nuget/NuGet/NuGet.Config"
@@ -51,6 +51,8 @@
               "version": "[11.0.0, )"
             },
             "Microsoft.EntityFrameworkCore.Design": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
               "target": "Package",
               "version": "[11.0.0, )"
             },
