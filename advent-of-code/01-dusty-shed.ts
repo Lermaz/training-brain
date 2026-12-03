@@ -1,14 +1,3 @@
-async function fetchInput(): Promise<number[]> {
-    const res = await fetch("https://adventofcode.com/2026/day/1/input", {
-        headers: { Cookie: `session=${process.env.AOC_SESSION}` },
-    });
-
-    if (!res.ok) throw new Error(`Error ${res.status}`);
-
-    const input = (await res.text()).trim();
-    return input.split("\n").map(Number);
-}
-
 function dustyShed(input: number[]): Record<number, number> {
     let res: Record<number, number> = {};
 
