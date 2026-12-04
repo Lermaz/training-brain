@@ -84,10 +84,12 @@ describe('TodoList', () => {
   })
 
   it('renderiza las tareas y el resumen', async () => {
-    api.getPage.mockResolvedValue(makePage([
-      makeTodo({ id: 1, title: 'Primera', isDone: true }),
-      makeTodo({ id: 2, title: 'Segunda' }),
-    ]))
+    api.getPage.mockResolvedValue(
+      makePage([
+        makeTodo({ id: 1, title: 'Primera', isDone: true }),
+        makeTodo({ id: 2, title: 'Segunda' }),
+      ]),
+    )
 
     const wrapper = mountList()
 
@@ -148,7 +150,9 @@ describe('TodoList', () => {
     await vi.waitFor(() => expect(wrapper.findAll('li')).toHaveLength(1))
 
     await wrapper.find('input[type="checkbox"]').trigger('change')
-    await vi.waitFor(() => expect(api.update).toHaveBeenCalledWith(7, { title: 'X', isDone: true, categoryId: null }))
+    await vi.waitFor(() =>
+      expect(api.update).toHaveBeenCalledWith(7, { title: 'X', isDone: true, categoryId: null }),
+    )
 
     await wrapper.find('li button').trigger('click')
     await vi.waitFor(() => expect(api.remove).toHaveBeenCalledWith(7))
@@ -237,9 +241,7 @@ describe('filtros y paginación', () => {
   })
 
   it('muestra la paginación y avanza a la página siguiente', async () => {
-    api.getPage.mockResolvedValue(
-      makePage([makeTodo()], { totalPages: 3, totalCount: 25 }),
-    )
+    api.getPage.mockResolvedValue(makePage([makeTodo()], { totalPages: 3, totalCount: 25 }))
 
     const wrapper = mountList()
     const filterStore = useFilterStore()
@@ -267,17 +269,13 @@ describe('filtros y paginación', () => {
 
     const wrapper = mountList({ status: 'pending' })
 
-    await vi.waitFor(() =>
-      expect(wrapper.text()).toContain('No hay tareas con estos filtros.'),
-    )
+    await vi.waitFor(() => expect(wrapper.text()).toContain('No hay tareas con estos filtros.'))
   })
 })
 
 describe('categorías', () => {
   it('muestra la categoría de cada tarea', async () => {
-    api.getPage.mockResolvedValue(
-      makePage([makeTodo({ category: { id: 1, name: 'Trabajo' } })]),
-    )
+    api.getPage.mockResolvedValue(makePage([makeTodo({ category: { id: 1, name: 'Trabajo' } })]))
 
     const wrapper = mountList()
 
@@ -290,9 +288,7 @@ describe('categorías', () => {
     api.create.mockResolvedValue(makeTodo({ id: 9 }))
 
     const wrapper = mountList()
-    await vi.waitFor(() =>
-      expect(wrapper.find('form select').findAll('option')).toHaveLength(2),
-    )
+    await vi.waitFor(() => expect(wrapper.find('form select').findAll('option')).toHaveLength(2))
 
     await wrapper.find('form input').setValue('Nueva')
     await wrapper.find('form select').setValue(1)

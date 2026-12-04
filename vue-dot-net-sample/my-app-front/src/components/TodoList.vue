@@ -137,17 +137,62 @@ function submit() {
 </template>
 
 <style scoped>
-.todos { max-width: 520px; margin: 2rem auto; }
-form { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
-form input { flex: 1; }
-ul { list-style: none; padding: 0; }
-li { display: flex; justify-content: space-between; padding: 0.4rem 0; }
-.stale { opacity: 0.5; }
-.done { text-decoration: line-through; opacity: 0.6; }
-.tag { margin-left: 0.5rem; padding: 0.1rem 0.4rem; border-radius: 4px; background: #e8eef7; }
-.summary { opacity: 0.7; font-size: 0.9rem; }
-.filters { display: flex; gap: 0.5rem; margin-bottom: 0.5rem; align-items: center; }
-.filters .active { font-weight: bold; text-decoration: underline; }
-.pager { display: flex; gap: 1rem; align-items: center; justify-content: center; margin-top: 1rem; }
-.error { color: #c0392b; }
+.todos {
+  max-width: 520px;
+  margin: 2rem auto;
+}
+form {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+form input {
+  flex: 1;
+}
+ul {
+  list-style: none;
+  padding: 0;
+}
+li {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.4rem 0;
+}
+.stale {
+  opacity: 0.5;
+}
+.done {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+.tag {
+  margin-left: 0.5rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+  background: #e8eef7;
+}
+.summary {
+  opacity: 0.7;
+  font-size: 0.9rem;
+}
+.filters {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  align-items: center;
+}
+.filters .active {
+  font-weight: bold;
+  text-decoration: underline;
+}
+.pager {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1rem;
+}
+.error {
+  color: #c0392b;
+}
 </style>
