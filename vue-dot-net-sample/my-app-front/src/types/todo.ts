@@ -1,8 +1,20 @@
 import type { components } from '@/types/api'
 
-export type Todo = components['schemas']['TodoResponse']
-export type CreateTodoRequest = components['schemas']['CreateTodoRequest']
-export type UpdateTodoRequest = components['schemas']['UpdateTodoRequest']
+type Schemas = components['schemas']
+
+export type Todo = Schemas['TodoResponse']
+export type CreateTodoRequest = Schemas['CreateTodoRequest']
+export type UpdateTodoRequest = Schemas['UpdateTodoRequest']
+export type TodoPage = Schemas['PagedResponseOfTodoResponse']
+export type TodoStats = Schemas['TodoStatsResponse']
+
+export interface TodoListParams {
+  page?: number
+  pageSize?: number
+  isDone?: boolean | null
+  categoryId?: number | null
+  search?: string
+}
 
 // export interface Todo {
 //   id: number

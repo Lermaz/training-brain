@@ -15,3 +15,10 @@ public record TodoResponse(
     bool IsDone,
     DateTime CreatedAt,
     CategoryResponse? Category);
+
+public record TodoQuery(
+    int Page = 1,
+    int PageSize = 10,
+    bool? IsDone = null,
+    int? CategoryId = null,
+    string? Search = null);

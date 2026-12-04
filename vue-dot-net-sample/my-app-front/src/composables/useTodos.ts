@@ -1,22 +1,33 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/vue-query'
+import { computed, toValue, type MaybeRefOrGetter } from 'vue'
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/vue-query'
 import { todosApi } from '@/api/todos'
-import type { Todo } from '@/types/todo'
+import type { CreateTodoRequest, Todo, TodoListParams } from '@/types/todo'
 
 export const todoKeys = {
   all: ['todos'] as const,
+  list: (params: TodoListParams) => ['todos', 'list', params] as const,
+  stats: ['todos', 'stats'] as const,
 }
 
-export function useTodosQuery() {
+export function useTodosQuery(params: MaybeRefOrGetter<TodoListParams>) {
   return useQuery({
-    queryKey: todoKeys.all,
-    queryFn: () => todosApi.getAll(),
+    queryKey: computed(() => todoKeys.list(toValue(params))),
+    queryFn: () => todosApi.getPage(toValue(params)),
+    placeholderData: keepPreviousData,
+  })
+}
+
+export function useTodoStatsQuery() {
+  return useQuery({
+    queryKey: todoKeys.stats,
+    queryFn: () => todosApi.getStats(),
   })
 }
 
 export function useAddTodo() {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: (title: string) => todosApi.create({ title }),
+    mutationFn: (data: CreateTodoRequest) => todosApi.create(data),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: todoKeys.all }),
   })
 }

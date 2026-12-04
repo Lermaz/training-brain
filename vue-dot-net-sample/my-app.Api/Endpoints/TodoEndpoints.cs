@@ -13,6 +13,7 @@ public static class TodoEndpoints
         var group = app.MapGroup("/api/todos").WithTags("Todos");
 
         group.MapGet("/", GetAll);
+        group.MapGet("/stats", GetStats);
         group.MapGet("/{id:int}", GetById);
         group.MapPost("/", Create);
         group.MapPut("/{id:int}", Update);
@@ -21,12 +22,33 @@ public static class TodoEndpoints
         return app;
     }
 
-    private static async Task<Ok<List<TodoResponse>>> GetAll(AppDbContext db, CancellationToken ct)
+    private static async Task<Ok<PagedResponse<TodoResponse>>> GetAll(
+        [AsParameters] TodoQuery query, AppDbContext db, CancellationToken ct)
     {
-        // Con Select, EF genera el LEFT JOIN solo, sin necesidad de Include
-        var items = await db.Todos
-            .AsNoTracking()
+        var page = Math.Max(1, query.Page);
+        var pageSize = Math.Clamp(query.PageSize, 1, 50);
+
+        var todos = db.Todos.AsNoTracking();
+
+        if (query.IsDone is { } isDone)
+            todos = todos.Where(t => t.IsDone == isDone);
+
+        if (query.CategoryId is { } categoryId)
+            todos = todos.Where(t => t.CategoryId == categoryId);
+
+        if (!string.IsNullOrWhiteSpace(query.Search))
+        {
+            var term = query.Search.Trim();
+            todos = todos.Where(t => t.Title.Contains(term));
+        }
+
+        var totalCount = await todos.CountAsync(ct);
+
+        var items = await todos
             .OrderByDescending(t => t.CreatedAt)
+            .ThenByDescending(t => t.Id)
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
             .Select(t => new TodoResponse(
                 t.Id,
                 t.Title,
@@ -35,7 +57,23 @@ public static class TodoEndpoints
                 t.Category == null ? null : new CategoryResponse(t.Category.Id, t.Category.Name)))
             .ToListAsync(ct);
 
-        return TypedResults.Ok(items);
+        var totalPages = (int)Math.Ceiling(totalCount / (double)pageSize);
+
+        return TypedResults.Ok(new PagedResponse<TodoResponse>(items, page, pageSize, totalCount, totalPages));
+    }
+
+    private static async Task<Ok<TodoStatsResponse>> GetStats(AppDbContext db, CancellationToken ct)
+    {
+        var stats = await db.Todos
+            .AsNoTracking()
+            .GroupBy(_ => 1)
+            .Select(g => new TodoStatsResponse(
+                g.Count(),
+                g.Count(t => !t.IsDone),
+                g.Count(t => t.IsDone)))
+            .FirstOrDefaultAsync(ct);
+
+        return TypedResults.Ok(stats ?? new TodoStatsResponse(0, 0, 0));
     }
 
     private static async Task<Results<Ok<TodoResponse>, NotFound>> GetById(
