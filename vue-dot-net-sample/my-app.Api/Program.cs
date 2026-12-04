@@ -2,15 +2,43 @@ using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.OpenApi;
 using my_app.Api.Data;
 using my_app.Api.Endpoints;
 using my_app.Api.Models;
+using my_app.Api.OpenApi;
+using my_app.Api.Services;
 using Scalar.AspNetCore;
 using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddOpenApi();
+builder.Services.AddOpenApi(options =>
+{
+    options.AddDocumentTransformer<BearerSecuritySchemeTransformer>();
+
+    options.AddOperationTransformer((operation, context, cancellationToken) =>
+    {
+        var requiresAuthorization = context.Description
+            .ActionDescriptor.EndpointMetadata
+            .OfType<Microsoft.AspNetCore.Authorization.IAuthorizeData>()
+            .Any();
+
+        if (requiresAuthorization)
+        {
+            operation.Security ??= [];
+
+            operation.Security.Add(
+                new OpenApiSecurityRequirement
+                {
+                    [new OpenApiSecuritySchemeReference("Bearer", context.Document)] = []
+                });
+        }
+
+        return Task.CompletedTask;
+    });
+});
+
 builder.Services.AddValidation();
 builder.Services.AddProblemDetails();
 
@@ -24,6 +52,10 @@ builder.Services.AddDbContext<AppDbContext>(options =>
         options.LogTo(Console.WriteLine, LogLevel.Information);
     }
 });
+
+builder.Services.AddTransient<
+    IEmailSender<ApplicationUser>,
+    IdentityNoOpEmailSender>();
 
 // Identity configuration
 builder.Services
@@ -51,6 +83,8 @@ builder.Services
 
 builder.Services.AddDataProtection();
 
+builder.Services.AddAuthorization();
+
 builder.Services.ConfigureHttpJsonOptions(options =>
 {
     options.SerializerOptions.NumberHandling = JsonNumberHandling.Strict;
@@ -58,10 +92,16 @@ builder.Services.ConfigureHttpJsonOptions(options =>
 
 var app = builder.Build();
 
+app.MapGroup("/api/identity")
+    .MapIdentityApi<ApplicationUser>();
+
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
-    app.MapScalarApiReference();
+    app.MapScalarApiReference(options =>
+    {
+        options.AddPreferredSecuritySchemes("Bearer");
+    });
 }
 else
 {
@@ -69,8 +109,8 @@ else
 }
 
 app.UseHttpsRedirection();
-// app.UseAuthentication();
-// app.UseAuthorization();
+app.UseAuthentication();
+app.UseAuthorization();
 
 app.MapTodoEndpoints();
 app.MapCategoryEndpoints();

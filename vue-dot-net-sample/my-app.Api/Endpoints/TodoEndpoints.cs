@@ -10,7 +10,9 @@ public static class TodoEndpoints
 {
     public static IEndpointRouteBuilder MapTodoEndpoints(this IEndpointRouteBuilder app)
     {
-        var group = app.MapGroup("/api/todos").WithTags("Todos");
+        var group = app.MapGroup("/api/todos")
+            .WithTags("Todos")
+            .RequireAuthorization();
 
         group.MapGet("/", GetAll);
         group.MapGet("/stats", GetStats);
