@@ -45,7 +45,7 @@ describe('TodoList', () => {
 
     const wrapper = mountList()
     await nextTick()
-    
+
     expect(wrapper.text()).toContain('Cargando...')
   })
 

@@ -47,12 +47,36 @@ onMounted(store.fetchAll)
 </template>
 
 <style scoped>
-.todos { max-width: 480px; margin: 2rem auto; }
-form { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
-form input { flex: 1; }
-ul { list-style: none; padding: 0; }
-li { display: flex; justify-content: space-between; padding: 0.4rem 0; }
-.done { text-decoration: line-through; opacity: 0.6; }
-.summary { opacity: 0.7; font-size: 0.9rem; }
-.error { color: #c0392b; }
+.todos {
+  max-width: 480px;
+  margin: 2rem auto;
+}
+form {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+form input {
+  flex: 1;
+}
+ul {
+  list-style: none;
+  padding: 0;
+}
+li {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.4rem 0;
+}
+.done {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+.summary {
+  opacity: 0.7;
+  font-size: 0.9rem;
+}
+.error {
+  color: #c0392b;
+}
 </style>
