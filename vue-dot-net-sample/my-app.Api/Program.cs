@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using my_app.Api.Data;
 using my_app.Api.Endpoints;
 using Scalar.AspNetCore;
+using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -16,6 +17,10 @@ builder.Services.AddDbContext<AppDbContext>(options =>
     {
         options.LogTo(Console.WriteLine, LogLevel.Information);
     }
+});
+builder.Services.ConfigureHttpJsonOptions(options =>
+{
+    options.SerializerOptions.NumberHandling = JsonNumberHandling.Strict;
 });
 
 var app = builder.Build();
