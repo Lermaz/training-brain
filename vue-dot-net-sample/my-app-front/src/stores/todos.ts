@@ -1,10 +1,10 @@
 import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
-import { ApiError, todosApi } from '@/api/todos'
+import { todosApi } from '@/api/todos'
 import type { Todo } from '@/types/todo'
+import { getErrorMessage } from '@/utils/errors'
 
 export const useTodosStore = defineStore('todos', () => {
-  // Estado
   const items = ref<Todo[]>([])
   const loading = ref(false)
   const error = ref<string | null>(null)
@@ -13,23 +13,13 @@ export const useTodosStore = defineStore('todos', () => {
   const pendingCount = computed(() => items.value.filter((t) => !t.isDone).length)
   const doneCount = computed(() => items.value.filter((t) => t.isDone).length)
 
-  // Utilidad interna
-  function setError(e: unknown) {
-    if (e instanceof ApiError && e.errors) {
-      error.value = Object.values(e.errors).flat().join(' ')
-    } else {
-      error.value = e instanceof Error ? e.message : 'Error inesperado'
-    }
-  }
-
-  // Acciones
   async function fetchAll() {
     loading.value = true
     error.value = null
     try {
       items.value = await todosApi.getAll()
     } catch (e) {
-      setError(e)
+      error.value = getErrorMessage(e)
     } finally {
       loading.value = false
     }
@@ -44,7 +34,7 @@ export const useTodosStore = defineStore('todos', () => {
       items.value.unshift(created)
       return true
     } catch (e) {
-      setError(e)
+      error.value = getErrorMessage(e)
       return false
     }
   }
@@ -59,7 +49,7 @@ export const useTodosStore = defineStore('todos', () => {
       const index = items.value.findIndex((t) => t.id === updated.id)
       if (index !== -1) items.value[index] = updated
     } catch (e) {
-      setError(e)
+      error.value = getErrorMessage(e)
     }
   }
 
@@ -69,7 +59,7 @@ export const useTodosStore = defineStore('todos', () => {
       await todosApi.remove(id)
       items.value = items.value.filter((t) => t.id !== id)
     } catch (e) {
-      setError(e)
+      error.value = getErrorMessage(e)
     }
   }
 
