@@ -59,7 +59,7 @@ builder.Services.AddTransient<
 
 // Identity configuration
 builder.Services
-    .AddAuthentication()
+    .AddAuthentication(IdentityConstants.BearerScheme)
     .AddBearerToken(IdentityConstants.BearerScheme);
 
 builder.Services
@@ -92,9 +92,6 @@ builder.Services.ConfigureHttpJsonOptions(options =>
 
 var app = builder.Build();
 
-app.MapGroup("/api/identity")
-    .MapIdentityApi<ApplicationUser>();
-
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
@@ -112,6 +109,7 @@ app.UseHttpsRedirection();
 app.UseAuthentication();
 app.UseAuthorization();
 
+app.MapGroup("/api/identity").MapIdentityApi<ApplicationUser>();
 app.MapTodoEndpoints();
 app.MapCategoryEndpoints();
 app.MapAuthEndpoints();
