@@ -74,5 +74,6 @@ app.UseHttpsRedirection();
 
 app.MapTodoEndpoints();
 app.MapCategoryEndpoints();
+app.MapAuthEndpoints();
 
 app.Run();
