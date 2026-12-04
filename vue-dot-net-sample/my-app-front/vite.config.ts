@@ -18,7 +18,7 @@ export default defineConfig({
   server: {
     proxy: {
       '/api': {
-        target: 'https://localhost:7142', // el puerto de tu API (ver launchSettings.json)
+        target: 'https://localhost:7192', // el puerto de tu API (ver launchSettings.json)
         changeOrigin: true,
         secure: false,
       },
