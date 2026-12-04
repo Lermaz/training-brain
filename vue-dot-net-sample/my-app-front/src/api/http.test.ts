@@ -56,7 +56,9 @@ describe('http', () => {
       jsonResponse({ title: 'Validation failed', errors: { Title: ['Requerido.'] } }, 400),
     )
 
-    const error = await http.post('/api/todos', { title: '' }).catch((e) => e)
+    const error = (await http
+      .post('/api/todos', { title: '' })
+      .catch((e) => e)) as ApiError
 
     expect(error).toBeInstanceOf(ApiError)
     expect(error.status).toBe(400)
@@ -68,7 +70,7 @@ describe('http', () => {
       new Response('Bad gateway', { status: 502, statusText: 'Bad Gateway' }),
     )
 
-    const error = await http.get('/api/todos').catch((e) => e)
+    const error = (await http.get('/api/todos').catch((e) => e)) as ApiError
 
     expect(error).toBeInstanceOf(ApiError)
     expect(error.status).toBe(502)
