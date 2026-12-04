@@ -1,10 +1,22 @@
 // @vitest-environment jsdom
-import { describe, expect, it, vi } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { flushPromises, mount } from '@vue/test-utils'
-import { createTestingPinia } from '@pinia/testing'
+import { QueryClient, VueQueryPlugin } from '@tanstack/vue-query'
 import TodoList from '@/components/TodoList.vue'
-import { useTodosStore } from '@/stores/todos'
+import { todosApi } from '@/api/todos'
+import { ApiError } from '@/api/http'
 import type { Todo } from '@/types/todo'
+
+vi.mock('@/api/todos', () => ({
+  todosApi: {
+    getAll: vi.fn(),
+    create: vi.fn(),
+    update: vi.fn(),
+    remove: vi.fn(),
+  },
+}))
+
+const api = vi.mocked(todosApi)
 
 function makeTodo(overrides: Partial<Todo> = {}): Todo {
   return {
@@ -16,81 +28,99 @@ function makeTodo(overrides: Partial<Todo> = {}): Todo {
   }
 }
 
-function setup(state: { items?: Todo[]; loading?: boolean; error?: string | null } = {}) {
-  const pinia = createTestingPinia({
-    createSpy: vi.fn,
-    initialState: {
-      todos: { items: [], loading: false, error: null, ...state },
+function mountList() {
+  const queryClient = new QueryClient({
+    defaultOptions: {
+      queries: { retry: false },
+      mutations: { retry: false },
     },
   })
-  const store = useTodosStore(pinia)
-  const wrapper = mount(TodoList, { global: { plugins: [pinia] } })
-  return { wrapper, store }
+  return mount(TodoList, {
+    global: { plugins: [[VueQueryPlugin, { queryClient }]] },
+  })
 }
 
 describe('TodoList', () => {
-  it('pide las tareas al montarse', () => {
-    const { store } = setup()
-
-    expect(store.fetchAll).toHaveBeenCalledTimes(1)
+  beforeEach(() => {
+    vi.resetAllMocks()
   })
 
-  it('muestra "Cargando..." cuando el store está cargando', () => {
-    const { wrapper } = setup({ loading: true })
+  it('muestra "Cargando..." mientras llegan los datos', () => {
+    api.getAll.mockReturnValue(new Promise(() => {}))
+
+    const wrapper = mountList()
 
     expect(wrapper.text()).toContain('Cargando...')
   })
 
-  it('renderiza las tareas y el resumen', () => {
-    const { wrapper } = setup({
-      items: [
-        makeTodo({ id: 1, title: 'Primera', isDone: true }),
-        makeTodo({ id: 2, title: 'Segunda' }),
-      ],
-    })
+  it('renderiza las tareas y el resumen', async () => {
+    api.getAll.mockResolvedValue([
+      makeTodo({ id: 1, title: 'Primera', isDone: true }),
+      makeTodo({ id: 2, title: 'Segunda' }),
+    ])
 
-    expect(wrapper.findAll('li')).toHaveLength(2)
+    const wrapper = mountList()
+
+    await vi.waitFor(() => expect(wrapper.findAll('li')).toHaveLength(2))
     expect(wrapper.text()).toContain('1 pendientes · 1 completadas')
   })
 
-  it('muestra el error del store', () => {
-    const { wrapper } = setup({ error: 'Sin conexión' })
+  it('muestra el error si la carga falla', async () => {
+    api.getAll.mockRejectedValue(new Error('Sin conexión'))
 
-    expect(wrapper.find('.error').text()).toBe('Sin conexión')
+    const wrapper = mountList()
+
+    await vi.waitFor(() => expect(wrapper.find('.error').text()).toBe('Sin conexión'))
   })
 
-  it('envía el título al store y limpia el input si add devuelve true', async () => {
-    const { wrapper, store } = setup()
-    vi.mocked(store.add).mockResolvedValue(true)
+  it('agrega una tarea, limpia el input y refresca la lista', async () => {
+    api.getAll
+      .mockResolvedValueOnce([])
+      .mockResolvedValueOnce([makeTodo({ id: 5, title: 'Nueva' })])
+    api.create.mockResolvedValue(makeTodo({ id: 5, title: 'Nueva' }))
+
+    const wrapper = mountList()
+    await vi.waitFor(() => expect(wrapper.text()).toContain('No hay tareas todavía.'))
 
     const input = wrapper.find('form input')
     await input.setValue('Nueva')
     await wrapper.find('form').trigger('submit')
-    await flushPromises()
 
-    expect(store.add).toHaveBeenCalledWith('Nueva')
+    await vi.waitFor(() => expect(wrapper.findAll('li')).toHaveLength(1))
+    expect(api.create).toHaveBeenCalledWith({ title: 'Nueva' })
     expect((input.element as HTMLInputElement).value).toBe('')
   })
 
-  it('conserva el texto del input si add devuelve false', async () => {
-    const { wrapper, store } = setup()
-    vi.mocked(store.add).mockResolvedValue(false)
+  it('conserva el input y muestra el error si el backend rechaza la tarea', async () => {
+    api.getAll.mockResolvedValue([])
+    api.create.mockRejectedValue(
+      new ApiError(400, 'Validation failed', { Title: ['El título es muy largo.'] }),
+    )
+
+    const wrapper = mountList()
+    await flushPromises()
 
     const input = wrapper.find('form input')
     await input.setValue('Algo')
     await wrapper.find('form').trigger('submit')
-    await flushPromises()
 
+    await vi.waitFor(() => expect(wrapper.find('.error').text()).toBe('El título es muy largo.'))
     expect((input.element as HTMLInputElement).value).toBe('Algo')
   })
 
-  it('llama a toggle y remove con los datos correctos', async () => {
-    const { wrapper, store } = setup({ items: [makeTodo({ id: 7 })] })
+  it('llama a update y remove con los datos correctos', async () => {
+    const todo = makeTodo({ id: 7, title: 'X' })
+    api.getAll.mockResolvedValue([todo])
+    api.update.mockResolvedValue({ ...todo, isDone: true })
+    api.remove.mockResolvedValue(undefined)
+
+    const wrapper = mountList()
+    await vi.waitFor(() => expect(wrapper.findAll('li')).toHaveLength(1))
 
     await wrapper.find('input[type="checkbox"]').trigger('change')
-    await wrapper.find('li button').trigger('click')
+    await vi.waitFor(() => expect(api.update).toHaveBeenCalledWith(7, { title: 'X', isDone: true }))
 
-    expect(store.toggle).toHaveBeenCalledWith(expect.objectContaining({ id: 7 }))
-    expect(store.remove).toHaveBeenCalledWith(7)
+    await wrapper.find('li button').trigger('click')
+    await vi.waitFor(() => expect(api.remove).toHaveBeenCalledWith(7))
   })
 })

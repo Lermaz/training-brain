@@ -1,19 +1,33 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
-import { storeToRefs } from 'pinia'
-import { useTodosStore } from '@/stores/todos'
+import { computed, ref } from 'vue'
+import { useAddTodo, useRemoveTodo, useTodosQuery, useToggleTodo } from '@/composables/useTodos'
+import { getErrorMessage } from '@/utils/errors'
 
-const store = useTodosStore()
-const { items, loading, error, pendingCount, doneCount } = storeToRefs(store)
+const { data, isPending, error: loadError } = useTodosQuery()
+const add = useAddTodo()
+const toggle = useToggleTodo()
+const remove = useRemoveTodo()
 
 const newTitle = ref('')
 
-async function submit() {
-  const ok = await store.add(newTitle.value)
-  if (ok) newTitle.value = ''
-}
+const items = computed(() => data.value ?? [])
+const pendingCount = computed(() => items.value.filter((t) => !t.isDone).length)
+const doneCount = computed(() => items.value.filter((t) => t.isDone).length)
 
-onMounted(store.fetchAll)
+const errorMessage = computed(() => {
+  const e = loadError.value ?? add.error.value ?? toggle.error.value ?? remove.error.value
+  return e ? getErrorMessage(e) : null
+})
+
+function submit() {
+  const title = newTitle.value.trim()
+  if (!title) return
+  add.mutate(title, {
+    onSuccess: () => {
+      newTitle.value = ''
+    },
+  })
+}
 </script>
 
 <template>
@@ -22,11 +36,11 @@ onMounted(store.fetchAll)
 
     <form @submit.prevent="submit">
       <input v-model="newTitle" placeholder="Nueva tarea" maxlength="200" />
-      <button type="submit">Agregar</button>
+      <button type="submit" :disabled="add.isPending.value">Agregar</button>
     </form>
 
-    <p v-if="error" class="error">{{ error }}</p>
-    <p v-if="loading">Cargando...</p>
+    <p v-if="errorMessage" class="error">{{ errorMessage }}</p>
+    <p v-if="isPending">Cargando...</p>
 
     <template v-else>
       <p class="summary">{{ pendingCount }} pendientes · {{ doneCount }} completadas</p>
@@ -34,10 +48,10 @@ onMounted(store.fetchAll)
       <ul>
         <li v-for="todo in items" :key="todo.id">
           <label>
-            <input type="checkbox" :checked="todo.isDone" @change="store.toggle(todo)" />
+            <input type="checkbox" :checked="todo.isDone" @change="toggle.mutate(todo)" />
             <span :class="{ done: todo.isDone }">{{ todo.title }}</span>
           </label>
-          <button @click="store.remove(todo.id)">Eliminar</button>
+          <button @click="remove.mutate(todo.id)">Eliminar</button>
         </li>
       </ul>
 
