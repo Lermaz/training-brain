@@ -1,10 +1,11 @@
 {
   "version": 2,
-  "dgSpecHash": "6oOd6sc9oUo=",
+  "dgSpecHash": "m+kLiKwoZ2g=",
   "success": true,
   "projectFilePath": "/Users/pedroh/Isaac/training-brain/vue-dot-net-sample/my-app.Api/my-app.Api.csproj",
   "expectedPackageFiles": [
     "/Users/pedroh/.nuget/packages/humanizer.core/3.0.10/humanizer.core.3.0.10.nupkg.sha512",
+    "/Users/pedroh/.nuget/packages/microsoft.aspnetcore.identity.entityframeworkcore/11.0.0/microsoft.aspnetcore.identity.entityframeworkcore.11.0.0.nupkg.sha512",
     "/Users/pedroh/.nuget/packages/microsoft.aspnetcore.openapi/11.0.0/microsoft.aspnetcore.openapi.11.0.0.nupkg.sha512",
     "/Users/pedroh/.nuget/packages/microsoft.bcl.cryptography/9.0.18/microsoft.bcl.cryptography.9.0.18.nupkg.sha512",
     "/Users/pedroh/.nuget/packages/microsoft.build.framework/18.9.6/microsoft.build.framework.18.9.6.nupkg.sha512",
