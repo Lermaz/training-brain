@@ -10,10 +10,11 @@
 using System;
 using System.Reflection;
 
+[assembly: Microsoft.Extensions.Configuration.UserSecrets.UserSecretsIdAttribute("1bca4983-16df-44df-aaaf-6205d8dd37a9")]
 [assembly: System.Reflection.AssemblyCompanyAttribute("my-app.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+37453dbb54696770c0f1b86d19012842a5a00213")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
 [assembly: System.Reflection.AssemblyProductAttribute("my-app.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("my-app.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
