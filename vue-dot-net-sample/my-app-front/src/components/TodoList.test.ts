@@ -2,7 +2,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { flushPromises, mount } from '@vue/test-utils'
 import { QueryClient, VueQueryPlugin } from '@tanstack/vue-query'
+import { createTestingPinia } from '@pinia/testing'
 import TodoList from '@/components/TodoList.vue'
+import { useFilterStore, type TodoFilter } from '@/stores/filter'
 import { todosApi } from '@/api/todos'
 import { ApiError } from '@/api/http'
 import type { Todo } from '@/types/todo'
@@ -28,15 +30,19 @@ function makeTodo(overrides: Partial<Todo> = {}): Todo {
   }
 }
 
-function mountList() {
+function mountList(filter: TodoFilter = 'all') {
   const queryClient = new QueryClient({
     defaultOptions: {
       queries: { retry: false },
       mutations: { retry: false },
     },
   })
+  const pinia = createTestingPinia({
+    createSpy: vi.fn,
+    initialState: { filter: { current: filter } },
+  })
   return mount(TodoList, {
-    global: { plugins: [[VueQueryPlugin, { queryClient }]] },
+    global: { plugins: [pinia, [VueQueryPlugin, { queryClient }]] },
   })
 }
 
@@ -122,5 +128,59 @@ describe('TodoList', () => {
 
     await wrapper.find('li button').trigger('click')
     await vi.waitFor(() => expect(api.remove).toHaveBeenCalledWith(7))
+  })
+})
+
+describe('filtro', () => {
+  const todos = [
+    makeTodo({ id: 1, title: 'Hecha', isDone: true }),
+    makeTodo({ id: 2, title: 'Pendiente', isDone: false }),
+  ]
+
+  it('con "pending" muestra solo las pendientes', async () => {
+    api.getAll.mockResolvedValue(todos)
+
+    const wrapper = mountList('pending')
+
+    await vi.waitFor(() => expect(wrapper.findAll('li')).toHaveLength(1))
+    expect(wrapper.find('li').text()).toContain('Pendiente')
+  })
+
+  it('con "done" muestra solo las completadas', async () => {
+    api.getAll.mockResolvedValue(todos)
+
+    const wrapper = mountList('done')
+
+    await vi.waitFor(() => expect(wrapper.findAll('li')).toHaveLength(1))
+    expect(wrapper.find('li').text()).toContain('Hecha')
+  })
+
+  it('el resumen cuenta todas las tareas aunque haya filtro', async () => {
+    api.getAll.mockResolvedValue(todos)
+
+    const wrapper = mountList('done')
+
+    await vi.waitFor(() => expect(wrapper.findAll('li')).toHaveLength(1))
+    expect(wrapper.text()).toContain('1 pendientes · 1 completadas')
+  })
+
+  it('avisa cuando el filtro no tiene resultados', async () => {
+    api.getAll.mockResolvedValue([makeTodo({ id: 1, isDone: true })])
+
+    const wrapper = mountList('pending')
+
+    await vi.waitFor(() => expect(wrapper.text()).toContain('No hay tareas en este filtro.'))
+  })
+
+  it('al pulsar un botón llama a set con ese filtro', async () => {
+    api.getAll.mockResolvedValue(todos)
+
+    const wrapper = mountList()
+    const filterStore = useFilterStore()
+    await vi.waitFor(() => expect(wrapper.findAll('li')).toHaveLength(2))
+
+    await wrapper.find('[data-test="filter-done"]').trigger('click')
+
+    expect(filterStore.set).toHaveBeenCalledWith('done')
   })
 })
