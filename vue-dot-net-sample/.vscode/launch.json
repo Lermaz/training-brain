@@ -1,0 +1,39 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    
+    {
+      "name": "API (.NET)",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build-api",
+      "program": "${workspaceFolder}/my-app.Api/bin/Debug/net11.0/my-app.Api.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/my-app.Api",
+      "stopAtEntry": false,
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "serverReadyAction": {
+        "action": "openExternally",
+        "pattern": "\\bNow listening on:\\s+(https?://\\S+)",
+        "uriFormat": "%s/scalar"
+      }
+    },
+    {
+      "name": "Cliente (Vue en Chrome)",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://localhost:5173",
+      "webRoot": "${workspaceFolder}/my-app-front/src",
+      "preLaunchTask": "dev-client"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Full stack (API + Vue)",
+      "configurations": ["API (.NET)", "Cliente (Vue en Chrome)"],
+      "stopAll": true
+    }
+  ]
+}
