@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261204010101_Inicial";
+    public override string LastMigrationId => "20261204025622_AgregarCategorias";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -27,6 +27,27 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
         SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+        modelBuilder.Entity("my_app.Api.Models.Category", b =>
+            {
+                var id = b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .HasColumnType("nvarchar(100)");
+
+                b.HasKey("Id");
+
+                b.HasIndex("Name")
+                    .IsUnique();
+
+                b.ToTable("Categories");
+            });
+
         modelBuilder.Entity("my_app.Api.Models.TodoItem", b =>
             {
                 var id = b.Property<int>("Id")
@@ -34,6 +55,9 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("int");
 
                 SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+
+                b.Property<int?>("CategoryId")
+                    .HasColumnType("int");
 
                 b.Property<DateTime>("CreatedAt")
                     .HasColumnType("datetime2");
@@ -48,7 +72,24 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
                 b.HasKey("Id");
 
+                b.HasIndex("CategoryId");
+
                 b.ToTable("Todos");
+            });
+
+        modelBuilder.Entity("my_app.Api.Models.TodoItem", b =>
+            {
+                b.HasOne("my_app.Api.Models.Category", "Category")
+                    .WithMany("Todos")
+                    .HasForeignKey("CategoryId")
+                    .OnDelete(DeleteBehavior.SetNull);
+
+                b.Navigation("Category");
+            });
+
+        modelBuilder.Entity("my_app.Api.Models.Category", b =>
+            {
+                b.Navigation("Todos");
             });
 #pragma warning restore 612, 618
     }

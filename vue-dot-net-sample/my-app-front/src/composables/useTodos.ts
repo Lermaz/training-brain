@@ -25,7 +25,11 @@ export function useToggleTodo() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: (todo: Todo) =>
-      todosApi.update(todo.id, { title: todo.title, isDone: !todo.isDone }),
+      todosApi.update(todo.id, {
+        title: todo.title,
+        isDone: !todo.isDone,
+        categoryId: todo.category?.id ?? null,
+      }),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: todoKeys.all }),
   })
 }

@@ -38,5 +38,6 @@ else
 app.UseHttpsRedirection();
 
 app.MapTodoEndpoints();
+app.MapCategoryEndpoints();
 
 app.Run();

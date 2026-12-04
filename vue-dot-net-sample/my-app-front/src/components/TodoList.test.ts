@@ -25,6 +25,7 @@ function makeTodo(overrides: Partial<Todo> = {}): Todo {
     id: 1,
     title: 'Tarea',
     isDone: false,
+    category: null,
     createdAt: '2026-12-03T10:00:00Z',
     ...overrides,
   }
@@ -124,7 +125,7 @@ describe('TodoList', () => {
     await vi.waitFor(() => expect(wrapper.findAll('li')).toHaveLength(1))
 
     await wrapper.find('input[type="checkbox"]').trigger('change')
-    await vi.waitFor(() => expect(api.update).toHaveBeenCalledWith(7, { title: 'X', isDone: true }))
+    await vi.waitFor(() => expect(api.update).toHaveBeenCalledWith(7, { title: 'X', isDone: true, categoryId: null }))
 
     await wrapper.find('li button').trigger('click')
     await vi.waitFor(() => expect(api.remove).toHaveBeenCalledWith(7))
